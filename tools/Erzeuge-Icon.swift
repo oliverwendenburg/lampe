@@ -118,7 +118,7 @@ func draw(size s: CGFloat, part: Part = .full) -> NSBitmapImageRep {
     ctx.saveGState()
     ctx.addPath(cone)
     ctx.clip()
-    linear(ctx, [rgb(0xFFEDB5, 0.70), rgb(0xFFD36B, 0.38), rgb(0xFFC24D, 0.22)], [0, 0.6, 1],
+    linear(ctx, [rgb(0xFFEDB5, 0.75), rgb(0xFFE08A, 0.55), rgb(0xFFD36B, 0.45)], [0, 0.6, 1],
            from: mouth, to: CGPoint(x: (f1.x + f2.x) / 2, y: deskY))
     ctx.restoreGState()
 
@@ -133,17 +133,24 @@ func draw(size s: CGFloat, part: Part = .full) -> NSBitmapImageRep {
            center: .zero, radius: poolW / 2)
     ctx.restoreGState()
 
-    // „</>“ im Licht
+    // „</>“ schwebt im Licht über dem Tisch, mit weichem Schatten auf dem Lichtfleck
+    let cx = pool.x - 6, cy = deskY + 118
     ctx.saveGState()
+    ctx.clip(to: CGRect(x: 0, y: 0, width: 1024, height: deskY))
+    ctx.translateBy(x: cx, y: deskY - 34)
+    ctx.scaleBy(x: 1, y: 0.22)
+    radial(ctx, [rgb(0x6B4A12, 0.45), rgb(0x6B4A12, 0)], [0, 1], center: .zero, radius: 150)
+    ctx.restoreGState()
+    ctx.saveGState()
+    ctx.setShadow(offset: .zero, blur: 26, color: rgb(0xFFF1C2, 0.9))
     ctx.setStrokeColor(rgb(0x1A2747, 1))
-    ctx.setLineWidth(30)
+    ctx.setLineWidth(28)
     ctx.setLineCap(.round)
     ctx.setLineJoin(.round)
-    let cx = pool.x, cy = deskY - 72
     let code = CGMutablePath()
-    code.addLines(between: [CGPoint(x: cx - 80, y: cy + 46), CGPoint(x: cx - 135, y: cy), CGPoint(x: cx - 80, y: cy - 46)])
-    code.addLines(between: [CGPoint(x: cx + 80, y: cy + 46), CGPoint(x: cx + 135, y: cy), CGPoint(x: cx + 80, y: cy - 46)])
-    code.addLines(between: [CGPoint(x: cx + 26, y: cy + 58), CGPoint(x: cx - 26, y: cy - 58)])
+    code.addLines(between: [CGPoint(x: cx - 72, y: cy + 42), CGPoint(x: cx - 122, y: cy), CGPoint(x: cx - 72, y: cy - 42)])
+    code.addLines(between: [CGPoint(x: cx + 72, y: cy + 42), CGPoint(x: cx + 122, y: cy), CGPoint(x: cx + 72, y: cy - 42)])
+    code.addLines(between: [CGPoint(x: cx + 24, y: cy + 54), CGPoint(x: cx - 24, y: cy - 54)])
     ctx.addPath(code)
     ctx.strokePath()
     ctx.restoreGState()
