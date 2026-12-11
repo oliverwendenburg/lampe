@@ -9,7 +9,7 @@ NAME="Lampe"
 APP="build/$NAME.app"
 DEST="/Applications/$NAME.app"
 
-[ -f Resources/AppIcon.icns ] || swift tools/Erzeuge-Icon.swift
+[ -f Resources/AppIcon.icns ] && [ -d Resources/AppIcon.icon ] || swift tools/Erzeuge-Icon.swift
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -18,7 +18,14 @@ swiftc -swift-version 5 -O -parse-as-library -target "$(uname -m)-apple-macos26.
 	-o "$APP/Contents/MacOS/$NAME" Sources/*.swift
 
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Symbol: Icon-Composer-Datei (macOS 26, Liquid Glass) per actool, sonst die fertige .icns
+if xcrun --find actool >/dev/null 2>&1; then
+	xcrun actool Resources/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \
+		--minimum-deployment-target 26.0 --app-icon AppIcon \
+		--output-partial-info-plist build/actool-partial.plist >/dev/null
+else
+	cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+fi
 
 # Apache-Modul, das Hoster-Befehle wie FcgidWrapper in .htaccess ignoriert
 HTTPD=/opt/homebrew/opt/httpd

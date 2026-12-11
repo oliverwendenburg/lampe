@@ -23,6 +23,14 @@ Schlanker lokaler Webserver für macOS als Ersatz für MAMP: eine Menüleisten-A
 
 Zum Bauen werden Xcode bzw. die Command Line Tools und `brew install httpd` benötigt (für die Header von `mod_lampe_compat`). Beim ersten Start installiert die App fehlende Komponenten auf Knopfdruck per Homebrew.
 
+## Symbol
+
+Das Motiv ist eine orange Schreibtischlampe, deren Lichtkegel auf `</>` fällt. `tools/Erzeuge-Icon.swift` zeichnet es und erzeugt daraus:
+- `Resources/AppIcon.icon`: eine Icon-Composer-Datei für macOS 26 mit den Ebenen Hintergrund und Lampe. `build.sh` übersetzt sie mit `actool` in `Assets.car`; Form, Glaskante und Schatten setzt macOS selbst.
+- `Resources/AppIcon.icns`: ein fertiges Symbol als Ersatz, falls `actool` fehlt.
+
+Nach Änderungen am Motiv: `swift tools/Erzeuge-Icon.swift && ./build.sh install`.
+
 ## Dateien
 
 - `Sources/Model.swift`: Pfade, Homebrew, PHP-Versionen, Einstellungen (`config.json`), Ordnererkennung

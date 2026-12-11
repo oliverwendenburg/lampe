@@ -1,0 +1,24 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.10196,0.15294,0.27843,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        { "image-name" : "Lampe.png", "name" : "Lampe", "glass" : false }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "layers" : [
+        { "image-name" : "Hintergrund.png", "name" : "Hintergrund", "glass" : false }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [ "macOS" ]
+  }
+}
