@@ -124,26 +124,26 @@ func draw(size s: CGFloat, part: Part = .full) -> NSBitmapImageRep {
 
     // Lichtfleck auf dem Tisch
     let pool = CGPoint(x: (f1.x + f2.x) / 2, y: deskY)
-    let poolW = abs(f2.x - f1.x) + 160
+    let poolW = abs(f2.x - f1.x) + 260
     ctx.saveGState()
     ctx.clip(to: CGRect(x: 0, y: 0, width: 1024, height: deskY))
     ctx.translateBy(x: pool.x, y: pool.y)
-    ctx.scaleBy(x: 1, y: 0.36)
-    radial(ctx, [rgb(0xFFF6DA, 1), rgb(0xFFE08A, 0.85), rgb(0xFFC24D, 0.35), rgb(0xFFC24D, 0)], [0, 0.45, 0.75, 1],
+    ctx.scaleBy(x: 1, y: 0.5)
+    radial(ctx, [rgb(0xFFF8E2, 1), rgb(0xFFEBA8, 0.97), rgb(0xFFD36B, 0.6), rgb(0xFFC24D, 0)], [0, 0.5, 0.75, 1],
            center: .zero, radius: poolW / 2)
     ctx.restoreGState()
 
     // „</>“ im Licht
     ctx.saveGState()
-    ctx.setStrokeColor(rgb(0x5A3A10, 0.9))
-    ctx.setLineWidth(20)
+    ctx.setStrokeColor(rgb(0x1A2747, 1))
+    ctx.setLineWidth(30)
     ctx.setLineCap(.round)
     ctx.setLineJoin(.round)
-    let cx = pool.x, cy = deskY - 62
+    let cx = pool.x, cy = deskY - 72
     let code = CGMutablePath()
-    code.addLines(between: [CGPoint(x: cx - 62, y: cy + 34), CGPoint(x: cx - 104, y: cy), CGPoint(x: cx - 62, y: cy - 34)])
-    code.addLines(between: [CGPoint(x: cx + 62, y: cy + 34), CGPoint(x: cx + 104, y: cy), CGPoint(x: cx + 62, y: cy - 34)])
-    code.addLines(between: [CGPoint(x: cx + 20, y: cy + 46), CGPoint(x: cx - 20, y: cy - 46)])
+    code.addLines(between: [CGPoint(x: cx - 80, y: cy + 46), CGPoint(x: cx - 135, y: cy), CGPoint(x: cx - 80, y: cy - 46)])
+    code.addLines(between: [CGPoint(x: cx + 80, y: cy + 46), CGPoint(x: cx + 135, y: cy), CGPoint(x: cx + 80, y: cy - 46)])
+    code.addLines(between: [CGPoint(x: cx + 26, y: cy + 58), CGPoint(x: cx - 26, y: cy - 58)])
     ctx.addPath(code)
     ctx.strokePath()
     ctx.restoreGState()
