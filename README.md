@@ -37,3 +37,7 @@ Nach Änderungen am Motiv: `swift tools/Erzeuge-Icon.swift && ./build.sh install
 - `Sources/Server.swift`: Erzeugung der Konfiguration und Steuerung der Prozesse
 - `Sources/AppState.swift`: Zustand, Installation per brew, Anmeldeobjekt
 - `Sources/LampeApp.swift`: Menüleiste und Fenster (SwiftUI)
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
