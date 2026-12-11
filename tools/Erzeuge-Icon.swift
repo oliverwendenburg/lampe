@@ -134,23 +134,29 @@ func draw(size s: CGFloat, part: Part = .full) -> NSBitmapImageRep {
     ctx.restoreGState()
 
     // „</>“ schwebt im Licht über dem Tisch, mit weichem Schatten auf dem Lichtfleck
-    let cx = pool.x - 6, cy = deskY + 118
+    // Breite des Kegels auf Höhe der Zeichen → Mitte und Maßstab so, dass „</>“ ganz im Licht liegt
+    let cy = deskY + 118
+    func edgeX(_ a: CGPoint, _ b: CGPoint) -> CGFloat { a.x + (b.x - a.x) * (cy - a.y) / (b.y - a.y) }
+    let left = min(edgeX(l1, f1), edgeX(l2, f2)), right = max(edgeX(l1, f1), edgeX(l2, f2))
+    let cx = (left + right) / 2
+    let g = min(1, (right - left) / 2 * 0.78 / (122 + 14))   // 122 = halbe Breite, 14 = halbe Strichstärke
     ctx.saveGState()
     ctx.clip(to: CGRect(x: 0, y: 0, width: 1024, height: deskY))
     ctx.translateBy(x: cx, y: deskY - 34)
     ctx.scaleBy(x: 1, y: 0.22)
-    radial(ctx, [rgb(0x6B4A12, 0.45), rgb(0x6B4A12, 0)], [0, 1], center: .zero, radius: 150)
+    radial(ctx, [rgb(0x6B4A12, 0.45), rgb(0x6B4A12, 0)], [0, 1], center: .zero, radius: 150 * g)
     ctx.restoreGState()
     ctx.saveGState()
     ctx.setShadow(offset: .zero, blur: 26, color: rgb(0xFFF1C2, 0.9))
     ctx.setStrokeColor(rgb(0x1A2747, 1))
-    ctx.setLineWidth(28)
+    ctx.setLineWidth(28 * g)
     ctx.setLineCap(.round)
     ctx.setLineJoin(.round)
     let code = CGMutablePath()
-    code.addLines(between: [CGPoint(x: cx - 72, y: cy + 42), CGPoint(x: cx - 122, y: cy), CGPoint(x: cx - 72, y: cy - 42)])
-    code.addLines(between: [CGPoint(x: cx + 72, y: cy + 42), CGPoint(x: cx + 122, y: cy), CGPoint(x: cx + 72, y: cy - 42)])
-    code.addLines(between: [CGPoint(x: cx + 24, y: cy + 54), CGPoint(x: cx - 24, y: cy - 54)])
+    func q(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: cx + x * g, y: cy + y * g) }
+    code.addLines(between: [q(-72, 42), q(-122, 0), q(-72, -42)])
+    code.addLines(between: [q(72, 42), q(122, 0), q(72, -42)])
+    code.addLines(between: [q(24, 54), q(-24, -54)])
     ctx.addPath(code)
     ctx.strokePath()
     ctx.restoreGState()
